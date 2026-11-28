@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.4.0, sha256 caa72f5358df).
+ * Generated from openapi.json (pdfmill 0.5.0, sha256 c9f7fab313cb).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace BogdanKharchenko\PdfMill;
 
 use BogdanKharchenko\PdfMill\Data\ExtractResponse;
+use BogdanKharchenko\PdfMill\Data\ImagesResponse;
 use BogdanKharchenko\PdfMill\Data\InfoResponse;
 use BogdanKharchenko\PdfMill\Data\LockedInfoResponse;
 use BogdanKharchenko\PdfMill\Data\MeasureResponse;
@@ -18,6 +19,7 @@ use BogdanKharchenko\PdfMill\Data\SplitResponse;
 use BogdanKharchenko\PdfMill\Data\TextResponse;
 use BogdanKharchenko\PdfMill\Enums\BuiltInFont;
 use BogdanKharchenko\PdfMill\Enums\ExtractInclude;
+use BogdanKharchenko\PdfMill\Enums\ImagesFormat;
 use BogdanKharchenko\PdfMill\Enums\PaperSize;
 use BogdanKharchenko\PdfMill\Exceptions\ApiException;
 
@@ -32,6 +34,7 @@ trait Endpoints
         'info' => 'POST /pdf/info',
         'text' => 'POST /pdf/text',
         'extract' => 'POST /pdf/extract',
+        'images' => 'POST /pdf/images',
         'scripts' => 'POST /pdf/scripts',
         'create' => 'POST /pdf/create',
         'edit' => 'POST /pdf/edit',
@@ -121,6 +124,59 @@ trait Endpoints
             'source' => $source,
             'pages' => $pages,
             'include' => $include,
+            'store' => $store,
+            'prefix' => $prefix,
+            'linkTtl' => $linkTtl,
+        ])->json());
+    }
+
+    /**
+     * Pictures in a PDF, with previews, as JPEG files
+     *
+     * Lists the pictures embedded in a PDF (photos, logos, scans), each once, by a stable id, without decoding them. "minSide" leaves out logos and icons; "preview" adds a small JPEG of each. Pass chosen "ids" to get them in full: a stored JPEG comes out byte for byte, anything else is decoded and, with "format": "jpeg", converted to JPEG. Previews and conversion need the IMAGES binding. Pictures with more than 8 million pixels that need decoding are refused per id.
+     *
+     * @param  string|PdfSource  $source  A PDF: a PdfSourceObject or a shortcut string.
+     * @param  string|list<int>|null  $pages  Pages to look at. Default: every page, up to maxPages.
+     * @param  int|null  $maxPages  Read at most this many of the chosen pages; the reply's pagesRead says which. Default: 50.
+     * @param  int|null  $minSide  Leave out pictures whose shorter side is under this many pixels (logos, icons, headshots). They are counted in skipped.small, and can still be fetched by id. Default: 0.
+     * @param  int|null  $limit  List at most this many pictures; the rest are counted in skipped.overLimit. Default: 100.
+     * @param  int|null  $preview  Add a small JPEG preview to each listed picture, its long side this many pixels. Needs the IMAGES binding (see the README); without it previews are left out and previewsAvailable is false.
+     * @param  int|null  $previewLimit  Previews in one reply, for the first pictures listed. A picture that can't be previewed is skipped, and pictures stored as raw pixels get previews only up to a fixed decoding budget. Default: 20.
+     * @param  list<int>|null  $ids  Picture ids (from an earlier reply) to return in full, as files.
+     * @param  ImagesFormat|null  $format  "jpeg": every file a JPEG; a picture not stored as a plain JPEG is converted, which needs the IMAGES binding. "original": a stored JPEG as it is, anything else as a PNG. Default: "jpeg".
+     * @param  int|null  $quality  JPEG quality for converted pictures. Default: 90.
+     * @param  bool|null  $store  Save the files to R2 and return signed links; false returns them as base64, up to 24 MB in one reply (a file past that gets an error asking for it alone or stored). Default: true.
+     * @param  string|null  $prefix  R2 key prefix for stored files. Default: "extracted/<uuid>/", which the recommended expiry rule deletes after 7 days.
+     * @param  int|null  $linkTtl  Lifetime of the signed download link, in seconds (max 604800 = 7 days). Default: the SIGNED_URL_TTL setting (3600).
+     *
+     * @throws ApiException
+     */
+    public function images(
+        string|PdfSource $source,
+        string|array|null $pages = null,
+        ?int $maxPages = null,
+        ?int $minSide = null,
+        ?int $limit = null,
+        ?int $preview = null,
+        ?int $previewLimit = null,
+        ?array $ids = null,
+        ?ImagesFormat $format = null,
+        ?int $quality = null,
+        ?bool $store = null,
+        ?string $prefix = null,
+        ?int $linkTtl = null,
+    ): ImagesResponse {
+        return ImagesResponse::from($this->post('/pdf/images', [
+            'source' => $source,
+            'pages' => $pages,
+            'maxPages' => $maxPages,
+            'minSide' => $minSide,
+            'limit' => $limit,
+            'preview' => $preview,
+            'previewLimit' => $previewLimit,
+            'ids' => $ids,
+            'format' => $format,
+            'quality' => $quality,
             'store' => $store,
             'prefix' => $prefix,
             'linkTtl' => $linkTtl,

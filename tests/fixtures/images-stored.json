@@ -1,0 +1,50 @@
+{
+  "status": 200,
+  "body": {
+    "pageCount": 2,
+    "pagesRead": [
+      1,
+      2
+    ],
+    "images": [
+      {
+        "id": 4,
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "width": 640,
+        "height": 480,
+        "colorSpace": "DeviceRGB",
+        "components": 3,
+        "bitsPerComponent": 8,
+        "filter": "DCTDecode",
+        "alpha": false,
+        "available": true
+      }
+    ],
+    "skipped": {
+      "small": 1,
+      "overLimit": 0
+    },
+    "previewsAvailable": true,
+    "files": [
+      {
+        "id": 4,
+        "page": 1,
+        "mimeType": "image/jpeg",
+        "width": 640,
+        "height": 480,
+        "size": 7486,
+        "converted": false,
+        "key": "tests/fixtures/photos/page-1-image-4.jpg",
+        "url": "https://pdf.test/files/tests/fixtures/photos/page-1-image-4.jpg?expires=1795886146&sig=SIGNATURE",
+        "expiresAt": "2026-11-28T17:15:46.000Z"
+      },
+      {
+        "id": 99,
+        "error": "No picture 99 on the pages read"
+      }
+    ]
+  }
+}

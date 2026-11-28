@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "body": {
+    "pageCount": 2,
+    "pagesRead": [
+      1,
+      2
+    ],
+    "images": [
+      {
+        "id": 4,
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "width": 640,
+        "height": 480,
+        "colorSpace": "DeviceRGB",
+        "components": 3,
+        "bitsPerComponent": 8,
+        "filter": "DCTDecode",
+        "alpha": false,
+        "available": true,
+        "preview": {
+          "mimeType": "image/jpeg",
+          "width": 64,
+          "height": 48,
+          "base64": "/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAwAEADASIAAhEBAxEB/8QAGQABAQEAAwAAAAAAAAAAAAAAAAMEAQIF/8QAJhAAAQQABAYDAQAAAAAAAAAAAAECERIDUWGBBAUUMVOhEyGRMv/EABkBAAIDAQAAAAAAAAAAAAAAAAAGAQIDB//EACMRAAIBAwQBBQAAAAAAAAAAAAECAAMFFAQREnGxMYGRsvD/2gAMAwEAAhEDEQA/APEoKFq6ehXT0NOZFvFkaChZYTvCHEtzQobggOxaarbqrjkqEjqSoKFZbmhykL2hQFwQnYNBrdVQcmQgdSNBQtXT0K6ei+ZMsWXgQXgQK2XGTFnn8Yn8bmc2cwSPj3MYv61+ddm68To1hXhoKa9/YwaOET7fsZzXy9JXE2DRPwrq370k31eegqL15EtAgvAgYMuc4xZagoXoKCvlxjxZmfgtfFmosZodenw/G38NdBQjKBmi0qijYEj3mTp8Pxt/DszBayatRJyQ00FAygIGlUYbEn5kKChegoTlzPFn/9k="
+        }
+      }
+    ],
+    "skipped": {
+      "small": 1,
+      "overLimit": 0
+    },
+    "previewsAvailable": true
+  }
+}

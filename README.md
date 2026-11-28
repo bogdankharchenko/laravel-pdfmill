@@ -154,9 +154,19 @@ Each operation is also a class in `BogdanKharchenko\PdfMill\Operations`, with th
 | `create()`, `edit()`, `merge()` | A `PendingPdf`; see [Build a PDF step by step](#build-a-pdf-step-by-step) |
 | `download($key)` | `FileResponse` for any stored result |
 | `info()` | `InfoResponse`, or `LockedInfoResponse` for an encrypted PDF sent without its password |
-| `text()`, `extract()`, `scripts()`, `split()`, `measureText()` | `TextResponse`, `ExtractResponse`, `ScriptsResponse`, `SplitResponse`, `MeasureResponse` |
+| `text()`, `extract()`, `images()`, `scripts()`, `split()`, `measureText()` | `TextResponse`, `ExtractResponse`, `ImagesResponse`, `ScriptsResponse`, `SplitResponse`, `MeasureResponse` |
 
 PDFs stored under the default `outputs/` keys are deleted after 7 days if you set up the API's recommended R2 rule.
+
+`images()` lists the pictures in a PDF by a stable id, then returns the ones you pick, as JPEG by default:
+
+```php
+$found = PdfMill::images($source, minSide: 400, preview: 256);   // logos and icons left out
+$picked = PdfMill::images($source, ids: [$found->images[0]->id], store: false);
+$jpeg = base64_decode($picked->files[0]->base64);                // or ->error if it could not be returned
+```
+
+Previews and conversion to JPEG need the API's `IMAGES` binding; see the [API's README](https://github.com/bogdankharchenko/pdfmill#pdfimages-reply).
 
 ## Errors
 
@@ -192,7 +202,7 @@ PdfMill::assertSent('edit', fn (SentRequest $pdf) => $pdf->data['source'] === 't
 
 Only the network is replaced: your options are encoded and your files read just as in production.
 
-By default every PDF is one blank A4 page. `store()` saves it under your key, or `outputs/<uuid>.pdf`. `file()`, `download()` and routes return a real PDF, and `info()`, `text()`, `extract()` and `split()` describe that page. To know keys and link expiry times in advance, use `Str::freezeUuids()` and `$this->freezeTime()`.
+By default every PDF is one blank A4 page. `store()` saves it under your key, or `outputs/<uuid>.pdf`. `file()`, `download()` and routes return a real PDF, and `info()`, `text()`, `extract()`, `images()` and `split()` describe that page (it holds no pictures, so `images()` lists none and reports each id asked for as missing). To know keys and link expiry times in advance, use `Str::freezeUuids()` and `$this->freezeTime()`.
 
 `put()` gets that page's size and page count, but nothing is uploaded. If your code reads the file back, write it from a closure reply:
 

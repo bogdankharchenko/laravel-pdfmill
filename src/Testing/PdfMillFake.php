@@ -27,8 +27,10 @@ use Throwable;
  * - put() returns an UploadedPdf but uploads nothing: if your code reads the
  *   file back, write it there from a closure reply;
  * - file(), download() and returning a PendingPdf give that page as a PDF;
- * - info, text, extract, scripts and split describe it; measureText makes
- *   each character half the font size wide and each line as tall as the size.
+ * - info, text, extract, images, scripts and split describe it (it holds no
+ *   pictures, so images() lists none and reports each id asked for as
+ *   missing); measureText makes each character half the font size wide and
+ *   each line as tall as the size.
  * Freeze UUIDs (Str::freezeUuids()) and time ($this->freezeTime()) to know
  * keys and expiry times in advance.
  *

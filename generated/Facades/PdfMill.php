@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.4.0, sha256 caa72f5358df).
+ * Generated from openapi.json (pdfmill 0.5.0, sha256 c9f7fab313cb).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -11,6 +11,7 @@ namespace BogdanKharchenko\PdfMill\Facades;
 
 use BogdanKharchenko\PdfMill\Client;
 use BogdanKharchenko\PdfMill\Data\ExtractResponse;
+use BogdanKharchenko\PdfMill\Data\ImagesResponse;
 use BogdanKharchenko\PdfMill\Data\InfoResponse;
 use BogdanKharchenko\PdfMill\Data\LockedInfoResponse;
 use BogdanKharchenko\PdfMill\Data\MeasureResponse;
@@ -19,6 +20,7 @@ use BogdanKharchenko\PdfMill\Data\SplitResponse;
 use BogdanKharchenko\PdfMill\Data\TextResponse;
 use BogdanKharchenko\PdfMill\Enums\BuiltInFont;
 use BogdanKharchenko\PdfMill\Enums\ExtractInclude;
+use BogdanKharchenko\PdfMill\Enums\ImagesFormat;
 use BogdanKharchenko\PdfMill\Enums\PaperSize;
 use BogdanKharchenko\PdfMill\FileResponse;
 use BogdanKharchenko\PdfMill\FontSource;
@@ -38,6 +40,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static InfoResponse|LockedInfoResponse info(string|PdfSource $source)
  * @method static TextResponse text(string|PdfSource $source, string|list<int>|null $pages = null, bool|null $items = null)
  * @method static ExtractResponse extract(string|PdfSource $source, string|list<int>|null $pages = null, list<ExtractInclude>|null $include = null, bool|null $store = null, string|null $prefix = null, int|null $linkTtl = null)
+ * @method static ImagesResponse images(string|PdfSource $source, string|list<int>|null $pages = null, int|null $maxPages = null, int|null $minSide = null, int|null $limit = null, int|null $preview = null, int|null $previewLimit = null, list<int>|null $ids = null, ImagesFormat|null $format = null, int|null $quality = null, bool|null $store = null, string|null $prefix = null, int|null $linkTtl = null)
  * @method static ScriptsResponse scripts(string|PdfSource $source)
  * @method static PendingPdf create(PaperSize|array{float, float}|null $size = null, int|null $pageCount = null)
  * @method static PendingPdf edit(string|PdfSource $source, bool|null $incremental = null)
