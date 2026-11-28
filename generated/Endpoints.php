@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.5.0, sha256 5c9a8e817517).
+ * Generated from openapi.json (pdfmill 0.5.0, sha256 c9f7fab313cb).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -141,11 +141,11 @@ trait Endpoints
      * @param  int|null  $minSide  Leave out pictures whose shorter side is under this many pixels (logos, icons, headshots). They are counted in skipped.small, and can still be fetched by id. Default: 0.
      * @param  int|null  $limit  List at most this many pictures; the rest are counted in skipped.overLimit. Default: 100.
      * @param  int|null  $preview  Add a small JPEG preview to each listed picture, its long side this many pixels. Needs the IMAGES binding (see the README); without it previews are left out and previewsAvailable is false.
-     * @param  int|null  $previewLimit  Previews in one reply, for the first pictures listed. Default: 20.
+     * @param  int|null  $previewLimit  Previews in one reply, for the first pictures listed. A picture that can't be previewed is skipped, and pictures stored as raw pixels get previews only up to a fixed decoding budget. Default: 20.
      * @param  list<int>|null  $ids  Picture ids (from an earlier reply) to return in full, as files.
      * @param  ImagesFormat|null  $format  "jpeg": every file a JPEG; a picture not stored as a plain JPEG is converted, which needs the IMAGES binding. "original": a stored JPEG as it is, anything else as a PNG. Default: "jpeg".
      * @param  int|null  $quality  JPEG quality for converted pictures. Default: 90.
-     * @param  bool|null  $store  Save the files to R2 and return signed links; false returns them as base64. Default: true.
+     * @param  bool|null  $store  Save the files to R2 and return signed links; false returns them as base64, up to 24 MB in one reply (a file past that gets an error asking for it alone or stored). Default: true.
      * @param  string|null  $prefix  R2 key prefix for stored files. Default: "extracted/<uuid>/", which the recommended expiry rule deletes after 7 days.
      * @param  int|null  $linkTtl  Lifetime of the signed download link, in seconds (max 604800 = 7 days). Default: the SIGNED_URL_TTL setting (3600).
      *
