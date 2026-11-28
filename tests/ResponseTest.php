@@ -15,6 +15,9 @@ use BogdanKharchenko\PdfMill\Data\ExtractedPage;
 use BogdanKharchenko\PdfMill\Data\FieldSettings;
 use BogdanKharchenko\PdfMill\Data\FormField;
 use BogdanKharchenko\PdfMill\Data\FormInfo;
+use BogdanKharchenko\PdfMill\Data\ImageFile;
+use BogdanKharchenko\PdfMill\Data\ImagePreview;
+use BogdanKharchenko\PdfMill\Data\PdfImageInfo;
 use BogdanKharchenko\PdfMill\Data\InfoResponse;
 use BogdanKharchenko\PdfMill\Data\LockedInfoResponse;
 use BogdanKharchenko\PdfMill\Data\MeasuredLine;
@@ -49,6 +52,9 @@ class ResponseTest extends TestCase
         yield 'text' => ['text-items', '/pdf/text', fn () => PdfMill::text('in.pdf', items: true)];
         yield 'extract, stored' => ['extract-stored', '/pdf/extract', fn () => PdfMill::extract('in.pdf')];
         yield 'extract, inline' => ['extract-inline', '/pdf/extract', fn () => PdfMill::extract('in.pdf', store: false)];
+        yield 'images' => ['images-list', '/pdf/images', fn () => PdfMill::images('in.pdf', minSide: 100, preview: 64)];
+        yield 'images, stored' => ['images-stored', '/pdf/images', fn () => PdfMill::images('in.pdf', ids: [4, 99])];
+        yield 'images, inline' => ['images-inline', '/pdf/images', fn () => PdfMill::images('in.pdf', ids: [4], store: false)];
         yield 'scripts' => ['scripts', '/pdf/scripts', fn () => PdfMill::scripts('in.pdf')];
         yield 'measure' => ['measure', '/text/measure', fn () => PdfMill::measureText('Quarterly report for Acme Inc.', maxWidth: 140, fitHeight: 20)];
         yield 'split' => ['split', '/pdf/split', fn () => PdfMill::split('in.pdf')];
@@ -165,6 +171,48 @@ class ResponseTest extends TestCase
         $this->assertNull($image->key);
         $this->assertNotNull($image->base64);
         $this->assertStringStartsWith("\x89PNG", (string) base64_decode($image->base64, true));
+    }
+
+    public function test_images_list_with_previews(): void
+    {
+        $this->respondWith('images-list');
+
+        $listed = PdfMill::images('in.pdf', minSide: 100, preview: 64);
+
+        $image = $listed->images[0] ?? null;
+        $this->assertInstanceOf(PdfImageInfo::class, $image);
+        $this->assertSame([4, 640, 480, 'DCTDecode'], [$image->id, $image->width, $image->height, $image->filter]);
+        $this->assertInstanceOf(ImagePreview::class, $image->preview);
+        $this->assertStringStartsWith("\xFF\xD8", (string) base64_decode($image->preview->base64, true));
+        $this->assertSame([1, 0], [$listed->skipped->small, $listed->skipped->overLimit]);
+        $this->assertNull($listed->files);
+        $this->assertSame(['source' => 'in.pdf', 'minSide' => 100, 'preview' => 64], $this->sentRequest()->data());
+    }
+
+    public function test_images_by_id_stored_or_missing(): void
+    {
+        $this->respondWith('images-stored');
+
+        [$stored, $missing] = PdfMill::images('in.pdf', ids: [4, 99])->files ?? [null, null];
+
+        $this->assertInstanceOf(ImageFile::class, $stored);
+        $this->assertSame(ExtractedImageMimeType::ImageJpeg, $stored->mimeType);
+        $this->assertSame('tests/fixtures/photos/page-1-image-4.jpg', $stored->key);
+        $this->assertFalse($stored->converted);
+        $this->assertNull($stored->error);
+        $this->assertInstanceOf(ImageFile::class, $missing);
+        $this->assertSame([99, 'No picture 99 on the pages read', null], [$missing->id, $missing->error, $missing->key]);
+    }
+
+    public function test_images_by_id_inline(): void
+    {
+        $this->respondWith('images-inline');
+
+        $file = PdfMill::images('in.pdf', ids: [4], store: false)->files[0] ?? null;
+
+        $this->assertInstanceOf(ImageFile::class, $file);
+        $this->assertNull($file->key);
+        $this->assertSame($file->size, strlen((string) base64_decode((string) $file->base64, true)));
     }
 
     public function test_scripts(): void

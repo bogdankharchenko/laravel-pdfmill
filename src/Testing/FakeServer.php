@@ -278,6 +278,7 @@ class FakeServer
             ],
             'text' => ['pages' => [['page' => 1, 'text' => '', ...(($data['items'] ?? false) ? ['items' => []] : [])]]],
             'extract' => self::extracted($data['include'] ?? ['images', 'attachments']),
+            'images' => self::images($data['ids'] ?? null),
             'scripts' => ['document' => [], 'fields' => [], 'pages' => [], 'xfa' => []],
             'split' => self::parts($data['prefix'] ?? 'outputs/'.Str::uuid().'/', max(1, count($data['ranges'] ?? [])), $data['linkTtl'] ?? null),
             'measureText' => self::measured($data['text'], $data['size'] ?? 12, $data['lineHeight'] ?? null, $data['fitHeight'] ?? null),
@@ -294,6 +295,24 @@ class FakeServer
         $page = array_intersect_key(['page' => 1, 'text' => '', 'images' => [], 'graphics' => []], array_flip(['page', ...$include]));
 
         return ['pages' => [$page], ...(in_array('attachments', $include, true) ? ['attachments' => []] : [])];
+    }
+
+    /**
+     * The blank page holds no pictures, so every id asked for is an error.
+     *
+     * @param  list<int>|null  $ids
+     * @return array<string, mixed>
+     */
+    private static function images(?array $ids): array
+    {
+        return [
+            'pageCount' => 1,
+            'pagesRead' => [1],
+            'images' => [],
+            'skipped' => ['small' => 0, 'overLimit' => 0],
+            'previewsAvailable' => true,
+            ...($ids === null ? [] : ['files' => array_map(fn (int $id): array => ['id' => $id, 'error' => "No picture {$id} on the pages read"], $ids)]),
+        ];
     }
 
     /**

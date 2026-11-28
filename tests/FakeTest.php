@@ -7,6 +7,7 @@ namespace BogdanKharchenko\PdfMill\Tests;
 use BogdanKharchenko\PdfMill\Client;
 use BogdanKharchenko\PdfMill\Data\ErrorResponse;
 use BogdanKharchenko\PdfMill\Data\ExtractResponse;
+use BogdanKharchenko\PdfMill\Data\ImagesResponse;
 use BogdanKharchenko\PdfMill\Data\InfoResponse;
 use BogdanKharchenko\PdfMill\Data\LockedInfoResponse;
 use BogdanKharchenko\PdfMill\Data\MeasureResponse;
@@ -85,6 +86,7 @@ class FakeTest extends TestCase
         yield 'info' => ['info', fn () => PdfMill::info('in.pdf'), InfoResponse::class];
         yield 'text' => ['text', fn () => PdfMill::text('in.pdf', items: true), TextResponse::class];
         yield 'extract' => ['extract', fn () => PdfMill::extract('in.pdf'), ExtractResponse::class];
+        yield 'images' => ['images', fn () => PdfMill::images('in.pdf'), ImagesResponse::class];
         yield 'scripts' => ['scripts', fn () => PdfMill::scripts('in.pdf'), ScriptsResponse::class];
         yield 'create' => ['create', fn () => PdfMill::create()->store(), StoredPdf::class];
         yield 'edit' => ['edit', fn () => PdfMill::edit('in.pdf')->file(), FileResponse::class];
@@ -227,6 +229,18 @@ class FakeTest extends TestCase
         $this->assertSame(['', null, null], [$text->pages[0]->text, $text->pages[0]->images, $text->attachments]);
     }
 
+    public function test_lists_no_pictures_and_reports_each_id_missing(): void
+    {
+        PdfMill::fake();
+
+        $listed = PdfMill::images('in.pdf');
+        $asked = PdfMill::images('in.pdf', ids: [4, 7]);
+
+        $this->assertSame([[], null], [$listed->images, $listed->files]);
+        $this->assertSame([4, 7], array_column($asked->files ?? [], 'id'));
+        $this->assertSame('No picture 4 on the pages read', $asked->files[0]->error ?? null);
+    }
+
     public function test_splits_into_a_part_per_range(): void
     {
         PdfMill::fake();
@@ -275,6 +289,8 @@ class FakeTest extends TestCase
         yield 'text' => ['text', 'text-items', TextResponse::class, fn () => PdfMill::text('in.pdf')];
         yield 'extract, stored' => ['extract', 'extract-stored', ExtractResponse::class, fn () => PdfMill::extract('in.pdf')];
         yield 'extract, inline' => ['extract', 'extract-inline', ExtractResponse::class, fn () => PdfMill::extract('in.pdf')];
+        yield 'images' => ['images', 'images-list', ImagesResponse::class, fn () => PdfMill::images('in.pdf')];
+        yield 'images, stored' => ['images', 'images-stored', ImagesResponse::class, fn () => PdfMill::images('in.pdf', ids: [4, 99])];
         yield 'scripts' => ['scripts', 'scripts', ScriptsResponse::class, fn () => PdfMill::scripts('in.pdf')];
         yield 'measure' => ['measureText', 'measure', MeasureResponse::class, fn () => PdfMill::measureText('Hello')];
         yield 'split' => ['split', 'split', SplitResponse::class, fn () => PdfMill::split('in.pdf')];
@@ -383,7 +399,7 @@ class FakeTest extends TestCase
     public function test_rejects_a_reply_for_an_endpoint_that_does_not_exist(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
-            'pdfmill has no endpoint [merg]; it has download, info, text, extract, scripts, create, edit, merge, split, measureText.',
+            'pdfmill has no endpoint [merg]; it has download, info, text, extract, images, scripts, create, edit, merge, split, measureText.',
         ));
 
         PdfMill::fake(['merg' => ['pageCount' => 2]]);
