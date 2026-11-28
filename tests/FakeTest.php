@@ -234,9 +234,11 @@ class FakeTest extends TestCase
         PdfMill::fake();
 
         $listed = PdfMill::images('in.pdf');
+        $askedNone = PdfMill::images('in.pdf', ids: []);
         $asked = PdfMill::images('in.pdf', ids: [4, 7]);
 
         $this->assertSame([[], null], [$listed->images, $listed->files]);
+        $this->assertNull($askedNone->files);
         $this->assertSame([4, 7], array_column($asked->files ?? [], 'id'));
         $this->assertSame('No picture 4 on the pages read', $asked->files[0]->error ?? null);
     }

@@ -299,6 +299,7 @@ class FakeServer
 
     /**
      * The blank page holds no pictures, so every id asked for is an error.
+     * Asking for no ids leaves files out, as the service does.
      *
      * @param  list<int>|null  $ids
      * @return array<string, mixed>
@@ -311,7 +312,7 @@ class FakeServer
             'images' => [],
             'skipped' => ['small' => 0, 'overLimit' => 0],
             'previewsAvailable' => true,
-            ...($ids === null ? [] : ['files' => array_map(fn (int $id): array => ['id' => $id, 'error' => "No picture {$id} on the pages read"], $ids)]),
+            ...($ids === null || $ids === [] ? [] : ['files' => array_map(fn (int $id): array => ['id' => $id, 'error' => "No picture {$id} on the pages read"], $ids)]),
         ];
     }
 
