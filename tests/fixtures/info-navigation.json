@@ -1,0 +1,376 @@
+{
+  "status": 200,
+  "body": {
+    "pageCount": 7,
+    "encrypted": false,
+    "pdfA": "2B",
+    "metadata": {
+      "title": null,
+      "author": null,
+      "subject": null,
+      "keywords": null,
+      "creator": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+      "producer": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+      "language": null,
+      "creationDate": "2026-11-30T02:37:58.000Z",
+      "modificationDate": "2026-11-30T02:37:58.000Z",
+      "copyright": null,
+      "copyrightUrl": null,
+      "custom": {}
+    },
+    "pages": [
+      {
+        "page": 1,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "i",
+        "links": [
+          {
+            "x": 50,
+            "y": 672,
+            "width": 200,
+            "height": 20,
+            "url": "https://example.com/tour"
+          },
+          {
+            "x": 50,
+            "y": 632,
+            "width": 200,
+            "height": 20,
+            "page": 6
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "page": 2,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "ii",
+        "links": [],
+        "annotations": []
+      },
+      {
+        "page": 3,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "1",
+        "links": [
+          {
+            "x": 10,
+            "y": 10,
+            "width": 100,
+            "height": 20,
+            "page": 5
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "page": 4,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "2",
+        "links": [],
+        "annotations": []
+      },
+      {
+        "page": 5,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "3",
+        "links": [],
+        "annotations": []
+      },
+      {
+        "page": 6,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "4",
+        "links": [],
+        "annotations": []
+      },
+      {
+        "page": 7,
+        "width": 612,
+        "height": 792,
+        "rotation": 0,
+        "boxes": {
+          "mediaBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "cropBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "bleedBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "trimBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          },
+          "artBox": {
+            "x": 0,
+            "y": 0,
+            "width": 612,
+            "height": 792
+          }
+        },
+        "label": "5",
+        "links": [],
+        "annotations": []
+      }
+    ],
+    "bookmarks": [
+      {
+        "title": "Cover",
+        "page": 1,
+        "children": []
+      },
+      {
+        "title": "Lease",
+        "page": 3,
+        "children": [
+          {
+            "title": "Signatures",
+            "page": 5,
+            "children": []
+          }
+        ]
+      },
+      {
+        "title": "Rent roll",
+        "page": 6,
+        "children": []
+      },
+      {
+        "title": "Квартира — план",
+        "page": 7,
+        "children": []
+      }
+    ],
+    "bookmarksTruncated": false,
+    "annotationsOmitted": 0,
+    "form": {
+      "hasXFA": false,
+      "fields": [],
+      "signatureFields": []
+    },
+    "layers": [],
+    "viewerPreferences": {
+      "pageMode": null,
+      "pageLayout": null
+    },
+    "attachments": [],
+    "hasJavaScript": false
+  }
+}

@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace BogdanKharchenko\PdfMill\Tests;
 
 use BogdanKharchenko\PdfMill\Data\AttachmentInfo;
+use BogdanKharchenko\PdfMill\Data\BookmarkInfo;
 use BogdanKharchenko\PdfMill\Data\Box;
 use BogdanKharchenko\PdfMill\Data\DocumentMetadata;
+use BogdanKharchenko\PdfMill\Data\DocumentPage;
 use BogdanKharchenko\PdfMill\Data\DocumentScript;
 use BogdanKharchenko\PdfMill\Data\ExtractedAttachment;
 use BogdanKharchenko\PdfMill\Data\ExtractedGraphic;
@@ -23,6 +25,7 @@ use BogdanKharchenko\PdfMill\Data\LockedInfoResponse;
 use BogdanKharchenko\PdfMill\Data\MeasuredLine;
 use BogdanKharchenko\PdfMill\Data\PageBoxes;
 use BogdanKharchenko\PdfMill\Data\PageInfo;
+use BogdanKharchenko\PdfMill\Data\PageLink;
 use BogdanKharchenko\PdfMill\Data\PageRange;
 use BogdanKharchenko\PdfMill\Data\PageText;
 use BogdanKharchenko\PdfMill\Data\SplitPart;
@@ -48,6 +51,7 @@ class ResponseTest extends TestCase
     public static function endpoints(): iterable
     {
         yield 'info' => ['info', '/pdf/info', fn () => PdfMill::info('in.pdf')];
+        yield 'info, navigation' => ['info-navigation', '/pdf/info', fn () => PdfMill::info('in.pdf')];
         yield 'info, locked' => ['info-locked', '/pdf/info', fn () => PdfMill::info('locked.pdf')];
         yield 'text' => ['text-items', '/pdf/text', fn () => PdfMill::text('in.pdf', items: true)];
         yield 'extract, stored' => ['extract-stored', '/pdf/extract', fn () => PdfMill::extract('in.pdf')];
@@ -88,7 +92,7 @@ class ResponseTest extends TestCase
         $this->assertNull($info->pdfA);
 
         $page = $info->pages[0];
-        $this->assertInstanceOf(PageInfo::class, $page);
+        $this->assertInstanceOf(DocumentPage::class, $page);
         $this->assertInstanceOf(PageBoxes::class, $page->boxes);
         $this->assertInstanceOf(Box::class, $page->boxes->mediaBox);
         $this->assertSame(595.28, $page->boxes->mediaBox->width);
@@ -115,6 +119,29 @@ class ResponseTest extends TestCase
         $this->assertInstanceOf(PageRange::class, $info->viewerPreferences->printPageRange[0] ?? null);
         $this->assertInstanceOf(AttachmentInfo::class, $info->attachments[0]);
         $this->assertSame('data.csv', $info->attachments[0]->name);
+    }
+
+    public function test_info_reads_labels_links_and_nested_bookmarks(): void
+    {
+        $this->respondWith('info-navigation');
+
+        $info = PdfMill::info('in.pdf');
+
+        $this->assertInstanceOf(InfoResponse::class, $info);
+        $this->assertSame(['i', 'ii', '1', '2', '3', '4', '5'], array_map(fn (DocumentPage $page): ?string => $page->label, $info->pages));
+        [$web, $inside] = $info->pages[0]->links;
+        $this->assertInstanceOf(PageLink::class, $web);
+        $this->assertSame('https://example.com/tour', $web->url);
+        $this->assertSame(6, $inside->page);
+        $this->assertSame(5, $info->pages[2]->links[0]->page);
+
+        $lease = $info->bookmarks[1];
+        $this->assertInstanceOf(BookmarkInfo::class, $lease);
+        $this->assertSame(['Lease', 3], [$lease->title, $lease->page]);
+        $this->assertInstanceOf(BookmarkInfo::class, $lease->children[0]);
+        $this->assertSame(['Signatures', 5], [$lease->children[0]->title, $lease->children[0]->page]);
+        $this->assertSame('Квартира — план', $info->bookmarks[3]->title);
+        $this->assertFalse($info->bookmarksTruncated);
     }
 
     public function test_info_on_a_locked_pdf(): void
