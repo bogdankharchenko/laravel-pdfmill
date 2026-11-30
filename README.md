@@ -166,7 +166,7 @@ $picked = PdfMill::images($source, ids: [$found->images[0]->id], store: false);
 $jpeg = base64_decode($picked->files[0]->base64);                // or ->error if it could not be returned
 ```
 
-Previews and conversion to JPEG need the API's `IMAGES` binding; see the [API's README](https://github.com/bogdankharchenko/pdfmill#pdfimages-reply).
+A picture the API can't return is listed with `available` false and a `reason`, e.g. `"JPEG 2000 (JPXDecode), which this API can't decode"`. Previews and conversion to JPEG need the API's `IMAGES` binding; see the [API's README](https://github.com/bogdankharchenko/pdfmill#pdfimages-reply).
 
 ## Errors
 

@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "body": {
+    "pageCount": 1,
+    "pagesRead": [
+      1
+    ],
+    "images": [
+      {
+        "id": 5,
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "width": 800,
+        "height": 600,
+        "colorSpace": "DeviceRGB",
+        "components": 3,
+        "bitsPerComponent": 8,
+        "filter": "JPXDecode",
+        "alpha": false,
+        "available": false,
+        "reason": "JPEG 2000 (JPXDecode), which this API can't decode"
+      }
+    ],
+    "skipped": {
+      "small": 0,
+      "overLimit": 0
+    },
+    "previewsAvailable": true
+  }
+}

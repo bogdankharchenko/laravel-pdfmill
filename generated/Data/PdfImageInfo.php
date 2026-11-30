@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.5.0, sha256 c9f7fab313cb).
+ * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -23,6 +23,7 @@ class PdfImageInfo extends Data
      * @param  string|null  $filter  How it is stored, e.g. "DCTDecode" (JPEG) or "FlateDecode".
      * @param  bool  $alpha  Whether it has a transparency mask. Files leave the mask out.
      * @param  bool  $available  Whether ids can return it in the requested format.
+     * @param  string|null  $reason  When available is false, why: e.g. "JPEG 2000 (JPXDecode), which this API can't decode" or "4000 × 2500 pixels, more than the 2000000 this API decodes".
      */
     public function __construct(
         public readonly int $id,
@@ -36,6 +37,7 @@ class PdfImageInfo extends Data
         public readonly ?string $filter,
         public readonly bool $alpha,
         public readonly bool $available,
+        public readonly ?string $reason = null,
         public readonly ?ImagePreview $preview = null,
     ) {
     }
