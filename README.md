@@ -166,6 +166,18 @@ $picked = PdfMill::images($source, ids: [$found->images[0]->id], store: false);
 $jpeg = base64_decode($picked->files[0]->base64);                // or ->error if it could not be returned
 ```
 
+Merging with `bookmarks: true` gives each source a bookmark; add your own, links and page labels as steps:
+
+```php
+PdfMill::merge([MergeSource::key('lease.pdf', title: 'Lease'), 'rent-roll.pdf'], bookmarks: true)
+    ->addBookmarks([new Bookmark('Floor plans', -1)])
+    ->addLink(1, 50, 100, 200, 20, Origin::TopLeft, url: 'https://example.com/tour')
+    ->setPageLabels([new PageLabelRange(1, PageLabelRangeStyle::LowerRoman), new PageLabelRange(3)])
+    ->store();
+```
+
+`info()` reads them back: each page's `label`, `links` and `annotations`, and the nested `bookmarks`.
+
 A picture the API can't return is listed with `available` false and a `reason`, e.g. `"JPEG 2000 (JPXDecode), which this API can't decode"`. Previews and conversion to JPEG need the API's `IMAGES` binding; see the [API's README](https://github.com/bogdankharchenko/pdfmill#pdfimages-reply).
 
 ## Errors

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
+ * Generated from openapi.json (pdfmill 0.7.0, sha256 ff388453233e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -35,6 +35,7 @@ readonly class MergeSource implements Payload
      * @param  string|null  $password  Password for an encrypted PDF. The result is saved without a password unless you add an `encrypt` operation.
      * @param  bool|null  $preserveXFA  Keep XFA form data (Adobe dynamic forms). Without it, operations that touch the form remove XFA.
      * @param  string|list<int>|null  $pages  PDFs only: which pages to take, in this order.
+     * @param  string|null  $title  Its bookmark title, with "bookmarks": true. Default: the file name.
      * @param  PaperSize|array{float, float}|'image'|null  $size  Images only: paper to fit the image on (turned landscape for wide images), or "image" for a page the size of the image (1 px = 1 pt). Default: "A4".
      * @param  float|null  $margin  Images only: space around the image, in points. Default: 0.
      */
@@ -43,6 +44,7 @@ readonly class MergeSource implements Payload
         ?string $password = null,
         ?bool $preserveXFA = null,
         string|array|null $pages = null,
+        ?string $title = null,
         PaperSize|array|string|null $size = null,
         ?float $margin = null,
     ): self {
@@ -51,6 +53,7 @@ readonly class MergeSource implements Payload
             'password' => $password,
             'preserveXFA' => $preserveXFA,
             'pages' => $pages,
+            'title' => $title,
             'size' => $size,
             'margin' => $margin,
         ]));
@@ -62,6 +65,7 @@ readonly class MergeSource implements Payload
      * @param  string|null  $password  Password for an encrypted PDF. The result is saved without a password unless you add an `encrypt` operation.
      * @param  bool|null  $preserveXFA  Keep XFA form data (Adobe dynamic forms). Without it, operations that touch the form remove XFA.
      * @param  string|list<int>|null  $pages  PDFs only: which pages to take, in this order.
+     * @param  string|null  $title  Its bookmark title, with "bookmarks": true. Default: the file name.
      * @param  PaperSize|array{float, float}|'image'|null  $size  Images only: paper to fit the image on (turned landscape for wide images), or "image" for a page the size of the image (1 px = 1 pt). Default: "A4".
      * @param  float|null  $margin  Images only: space around the image, in points. Default: 0.
      */
@@ -71,6 +75,7 @@ readonly class MergeSource implements Payload
         ?string $password = null,
         ?bool $preserveXFA = null,
         string|array|null $pages = null,
+        ?string $title = null,
         PaperSize|array|string|null $size = null,
         ?float $margin = null,
     ): self {
@@ -80,6 +85,7 @@ readonly class MergeSource implements Payload
             'password' => $password,
             'preserveXFA' => $preserveXFA,
             'pages' => $pages,
+            'title' => $title,
             'size' => $size,
             'margin' => $margin,
         ]));
@@ -90,6 +96,7 @@ readonly class MergeSource implements Payload
      * @param  string|null  $password  Password for an encrypted PDF. The result is saved without a password unless you add an `encrypt` operation.
      * @param  bool|null  $preserveXFA  Keep XFA form data (Adobe dynamic forms). Without it, operations that touch the form remove XFA.
      * @param  string|list<int>|null  $pages  PDFs only: which pages to take, in this order.
+     * @param  string|null  $title  Its bookmark title, with "bookmarks": true. Default: the file name.
      * @param  PaperSize|array{float, float}|'image'|null  $size  Images only: paper to fit the image on (turned landscape for wide images), or "image" for a page the size of the image (1 px = 1 pt). Default: "A4".
      * @param  float|null  $margin  Images only: space around the image, in points. Default: 0.
      */
@@ -98,6 +105,7 @@ readonly class MergeSource implements Payload
         ?string $password = null,
         ?bool $preserveXFA = null,
         string|array|null $pages = null,
+        ?string $title = null,
         PaperSize|array|string|null $size = null,
         ?float $margin = null,
     ): self {
@@ -106,6 +114,7 @@ readonly class MergeSource implements Payload
             'password' => $password,
             'preserveXFA' => $preserveXFA,
             'pages' => $pages,
+            'title' => $title,
             'size' => $size,
             'margin' => $margin,
         ]));
@@ -118,6 +127,7 @@ readonly class MergeSource implements Payload
      * @param  string|null  $password  Password for an encrypted PDF. The result is saved without a password unless you add an `encrypt` operation.
      * @param  bool|null  $preserveXFA  Keep XFA form data (Adobe dynamic forms). Without it, operations that touch the form remove XFA.
      * @param  string|list<int>|null  $pages  PDFs only: which pages to take, in this order.
+     * @param  string|null  $title  Its bookmark title, with "bookmarks": true. Default: the file name.
      * @param  PaperSize|array{float, float}|'image'|null  $size  Images only: paper to fit the image on (turned landscape for wide images), or "image" for a page the size of the image (1 px = 1 pt). Default: "A4".
      * @param  float|null  $margin  Images only: space around the image, in points. Default: 0.
      */
@@ -127,6 +137,7 @@ readonly class MergeSource implements Payload
         ?string $password = null,
         ?bool $preserveXFA = null,
         string|array|null $pages = null,
+        ?string $title = null,
         PaperSize|array|string|null $size = null,
         ?float $margin = null,
     ): self {
@@ -135,6 +146,7 @@ readonly class MergeSource implements Payload
             'password' => $password,
             'preserveXFA' => $preserveXFA,
             'pages' => $pages,
+            'title' => $title,
             'size' => $size,
             'margin' => $margin,
         ]));
@@ -146,6 +158,7 @@ readonly class MergeSource implements Payload
      * @param  string|null  $password  Password for an encrypted PDF. The result is saved without a password unless you add an `encrypt` operation.
      * @param  bool|null  $preserveXFA  Keep XFA form data (Adobe dynamic forms). Without it, operations that touch the form remove XFA.
      * @param  string|list<int>|null  $pages  PDFs only: which pages to take, in this order.
+     * @param  string|null  $title  Its bookmark title, with "bookmarks": true. Default: the file name.
      * @param  PaperSize|array{float, float}|'image'|null  $size  Images only: paper to fit the image on (turned landscape for wide images), or "image" for a page the size of the image (1 px = 1 pt). Default: "A4".
      * @param  float|null  $margin  Images only: space around the image, in points. Default: 0.
      */
@@ -155,6 +168,7 @@ readonly class MergeSource implements Payload
         ?string $password = null,
         ?bool $preserveXFA = null,
         string|array|null $pages = null,
+        ?string $title = null,
         PaperSize|array|string|null $size = null,
         ?float $margin = null,
     ): self {
@@ -163,6 +177,7 @@ readonly class MergeSource implements Payload
             'password' => $password,
             'preserveXFA' => $preserveXFA,
             'pages' => $pages,
+            'title' => $title,
             'size' => $size,
             'margin' => $margin,
         ]));
@@ -175,6 +190,7 @@ readonly class MergeSource implements Payload
      * @param  string|null  $password  Password for an encrypted PDF. The result is saved without a password unless you add an `encrypt` operation.
      * @param  bool|null  $preserveXFA  Keep XFA form data (Adobe dynamic forms). Without it, operations that touch the form remove XFA.
      * @param  string|list<int>|null  $pages  PDFs only: which pages to take, in this order.
+     * @param  string|null  $title  Its bookmark title, with "bookmarks": true. Default: the file name.
      * @param  PaperSize|array{float, float}|'image'|null  $size  Images only: paper to fit the image on (turned landscape for wide images), or "image" for a page the size of the image (1 px = 1 pt). Default: "A4".
      * @param  float|null  $margin  Images only: space around the image, in points. Default: 0.
      */
@@ -184,6 +200,7 @@ readonly class MergeSource implements Payload
         ?string $password = null,
         ?bool $preserveXFA = null,
         string|array|null $pages = null,
+        ?string $title = null,
         PaperSize|array|string|null $size = null,
         ?float $margin = null,
     ): self {
@@ -192,6 +209,7 @@ readonly class MergeSource implements Payload
             'password' => $password,
             'preserveXFA' => $preserveXFA,
             'pages' => $pages,
+            'title' => $title,
             'size' => $size,
             'margin' => $margin,
         ]));

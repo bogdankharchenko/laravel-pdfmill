@@ -57,7 +57,10 @@
             "width": 595.28,
             "height": 841.89
           }
-        }
+        },
+        "label": null,
+        "links": [],
+        "annotations": []
       },
       {
         "page": 2,
@@ -95,9 +98,15 @@
             "width": 595.28,
             "height": 841.89
           }
-        }
+        },
+        "label": null,
+        "links": [],
+        "annotations": []
       }
     ],
+    "bookmarks": [],
+    "bookmarksTruncated": false,
+    "annotationsOmitted": 0,
     "form": {
       "hasXFA": false,
       "fields": [

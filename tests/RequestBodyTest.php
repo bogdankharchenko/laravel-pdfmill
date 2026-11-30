@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace BogdanKharchenko\PdfMill\Tests;
 
+use BogdanKharchenko\PdfMill\Data\Bookmark;
 use BogdanKharchenko\PdfMill\Data\Layer;
+use BogdanKharchenko\PdfMill\Data\PageLabelRange;
 use BogdanKharchenko\PdfMill\Data\Permissions;
 use BogdanKharchenko\PdfMill\Enums\AddFormFieldType;
 use BogdanKharchenko\PdfMill\Enums\BuiltInFont;
 use BogdanKharchenko\PdfMill\Enums\ExtractInclude;
 use BogdanKharchenko\PdfMill\Enums\Origin;
+use BogdanKharchenko\PdfMill\Enums\PageLabelRangeStyle;
 use BogdanKharchenko\PdfMill\Enums\PaperSize;
 use BogdanKharchenko\PdfMill\Facades\PdfMill;
 use BogdanKharchenko\PdfMill\FontSource;
@@ -39,6 +42,27 @@ class RequestBodyTest extends TestCase
         $this->assertSame(['Bearer test-key'], $request->header('Authorization'));
         $this->assertSame(['application/json'], $request->header('Accept'));
         $this->assertSentJson('{"source": "templates/in.pdf", "operations": [{"op": "rotatePages", "degrees": 90}]}');
+    }
+
+    public function test_sends_bookmarks_links_and_page_labels(): void
+    {
+        PdfMill::merge([MergeSource::key('lease.pdf', title: 'Lease'), 'rent-roll.pdf'], bookmarks: true)
+            ->addBookmarks([new Bookmark('Lease', 1, open: true, children: [new Bookmark('Signatures', -1)])])
+            ->addLink(1, 50, 100, 200, 20, Origin::TopLeft, url: 'https://example.com/tour')
+            ->addLink(1, 50, 140, 200, 20, toPage: 3)
+            ->setPageLabels([new PageLabelRange(1, PageLabelRangeStyle::LowerRoman), new PageLabelRange(3, prefix: 'A-')])
+            ->store();
+
+        $this->assertSentJson('{
+            "sources": [{"key": "lease.pdf", "title": "Lease"}, "rent-roll.pdf"],
+            "bookmarks": true,
+            "operations": [
+                {"op": "addBookmarks", "bookmarks": [{"title": "Lease", "page": 1, "open": true, "children": [{"title": "Signatures", "page": -1}]}]},
+                {"op": "addLink", "page": 1, "x": 50, "y": 100, "width": 200, "height": 20, "origin": "top-left", "url": "https://example.com/tour"},
+                {"op": "addLink", "page": 1, "x": 50, "y": 140, "width": 200, "height": 20, "toPage": 3},
+                {"op": "setPageLabels", "ranges": [{"from": 1, "style": "lowerRoman"}, {"from": 3, "prefix": "A-"}]}
+            ]
+        }');
     }
 
     public function test_leaves_out_arguments_and_fields_that_were_not_given(): void

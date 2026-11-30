@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
+ * Generated from openapi.json (pdfmill 0.7.0, sha256 ff388453233e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 

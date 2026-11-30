@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
+ * Generated from openapi.json (pdfmill 0.7.0, sha256 ff388453233e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace BogdanKharchenko\PdfMill;
 
 use BogdanKharchenko\PdfMill\Contracts\Operation;
+use BogdanKharchenko\PdfMill\Data\Bookmark;
 use BogdanKharchenko\PdfMill\Data\ClipBox;
 use BogdanKharchenko\PdfMill\Data\Layer;
+use BogdanKharchenko\PdfMill\Data\PageLabelRange;
 use BogdanKharchenko\PdfMill\Data\Permissions;
 use BogdanKharchenko\PdfMill\Data\Point;
 use BogdanKharchenko\PdfMill\Data\RadioChoice;
@@ -39,8 +41,10 @@ use BogdanKharchenko\PdfMill\Enums\SetViewerPreferencesPageLayout;
 use BogdanKharchenko\PdfMill\Enums\SetViewerPreferencesPageMode;
 use BogdanKharchenko\PdfMill\Enums\SetViewerPreferencesPrintScaling;
 use BogdanKharchenko\PdfMill\Enums\SetViewerPreferencesReadingDirection;
+use BogdanKharchenko\PdfMill\Operations\AddBookmarks;
 use BogdanKharchenko\PdfMill\Operations\AddFormField;
 use BogdanKharchenko\PdfMill\Operations\AddJavaScript;
+use BogdanKharchenko\PdfMill\Operations\AddLink;
 use BogdanKharchenko\PdfMill\Operations\AddPage;
 use BogdanKharchenko\PdfMill\Operations\AttachFile;
 use BogdanKharchenko\PdfMill\Operations\ConvertToPDFA;
@@ -73,6 +77,7 @@ use BogdanKharchenko\PdfMill\Operations\SetFieldScript;
 use BogdanKharchenko\PdfMill\Operations\SetLayerVisibility;
 use BogdanKharchenko\PdfMill\Operations\SetMetadata;
 use BogdanKharchenko\PdfMill\Operations\SetPageBoxes;
+use BogdanKharchenko\PdfMill\Operations\SetPageLabels;
 use BogdanKharchenko\PdfMill\Operations\SetViewerPreferences;
 use BogdanKharchenko\PdfMill\Operations\SetXFAJavaScript;
 use BogdanKharchenko\PdfMill\Operations\TranslateContent;
@@ -267,7 +272,7 @@ trait AddsOperations
     }
 
     /**
-     * Inserts pages from another PDF, or a PNG/JPEG image as a new page.
+     * Inserts pages from another PDF, or a PNG/JPEG image as a new page. Links between the inserted pages keep working.
      *
      * @param  string|PdfSource  $source  The PDF or image to insert.
      * @param  string|list<int>|Optional  $pages  PDFs only: which pages to insert. Default: all.
@@ -1090,6 +1095,63 @@ trait AddsOperations
     public function deleteXFA(): static
     {
         return $this->apply(new DeleteXFA());
+    }
+
+    /**
+     * Adds bookmarks (the outline panel viewers show), after the document's own or in place of them.
+     *
+     * @param  list<Bookmark>  $bookmarks
+     * @param  bool|Optional  $replace  Remove the document's own bookmarks first. Default: false.
+     */
+    public function addBookmarks(array $bookmarks, bool|Optional $replace = new Optional()): static
+    {
+        return $this->apply(new AddBookmarks(
+            bookmarks: $bookmarks,
+            replace: $replace,
+        ));
+    }
+
+    /**
+     * Makes an area of a page clickable: it opens a web address, or goes to another page.
+     *
+     * @param  int  $page  1-based page the link is on; negatives count from the end.
+     * @param  float  $y  Bottom edge (bottom-left origin) or top edge (top-left origin).
+     * @param  Origin|Optional  $origin  How to read x/y. "bottom-left": PDF coordinates in points, y measured up from the bottom edge. "top-left": y measured down from the top edge, like screen coordinates. Default: "bottom-left".
+     * @param  string|Optional  $url  An http, https or mailto address.
+     * @param  int|Optional  $toPage  1-based page to go to; negatives count from the end.
+     */
+    public function addLink(
+        int $page,
+        float $x,
+        float $y,
+        float $width,
+        float $height,
+        Origin|Optional $origin = new Optional(),
+        string|Optional $url = new Optional(),
+        int|Optional $toPage = new Optional(),
+    ): static {
+        return $this->apply(new AddLink(
+            page: $page,
+            x: $x,
+            y: $y,
+            width: $width,
+            height: $height,
+            origin: $origin,
+            url: $url,
+            toPage: $toPage,
+        ));
+    }
+
+    /**
+     * Sets the page numbers viewers show, e.g. "i, ii, iii" for a cover section, then "1, 2, 3". Replaces any labels the document has.
+     *
+     * @param  list<PageLabelRange>  $ranges  In page order. Pages before the first range are numbered 1, 2, …
+     */
+    public function setPageLabels(array $ranges): static
+    {
+        return $this->apply(new SetPageLabels(
+            ranges: $ranges,
+        ));
     }
 
     /**

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
+ * Generated from openapi.json (pdfmill 0.7.0, sha256 ff388453233e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -243,11 +243,13 @@ trait Endpoints
      * Chain PendingPdf's methods to add operations, then call store(), file() or download(), or return it from a route.
      *
      * @param  list<string|MergeSource>  $sources  PDFs and images, in order. In a multipart request it may be left out: every uploaded PDF and image is merged in the order sent, except files the operations use.
+     * @param  bool|null  $bookmarks  Add a bookmark for each source, opening its first page, with the source's own bookmarks nested under it. Titled by the source's title, else its file name, else "Document n". Default: false.
      */
-    public function merge(array $sources): PendingPdf
+    public function merge(array $sources, ?bool $bookmarks = null): PendingPdf
     {
         return new PendingPdf(fn (array $body, string $accept) => $this->post('/pdf/merge', $body, $accept), [
             'sources' => $sources,
+            'bookmarks' => $bookmarks,
         ]);
     }
 

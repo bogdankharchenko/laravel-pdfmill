@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
+ * Generated from openapi.json (pdfmill 0.7.0, sha256 ff388453233e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -44,7 +44,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static ScriptsResponse scripts(string|PdfSource $source)
  * @method static PendingPdf create(PaperSize|array{float, float}|null $size = null, int|null $pageCount = null)
  * @method static PendingPdf edit(string|PdfSource $source, bool|null $incremental = null)
- * @method static PendingPdf merge(list<string|MergeSource> $sources)
+ * @method static PendingPdf merge(list<string|MergeSource> $sources, bool|null $bookmarks = null)
  * @method static SplitResponse split(string|PdfSource $source, list<string|list<int>>|null $ranges = null, int|null $every = null, string|null $prefix = null, int|null $linkTtl = null)
  * @method static MeasureResponse measureText(string $text, BuiltInFont|FontSource|null $font = null, float|null $size = null, float|null $maxWidth = null, list<string>|null $wordBreaks = null, float|null $lineHeight = null, float|null $fitHeight = null)
  * @method static void assertSent(string|Closure $endpoint, Closure|int|null $callback = null)
