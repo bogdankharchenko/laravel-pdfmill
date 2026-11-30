@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Generated from openapi.json (pdfmill 0.5.0, sha256 c9f7fab313cb).
+ * Generated from openapi.json (pdfmill 0.6.0, sha256 af3657e48d7e).
  * Do not edit: change the API's spec, copy it here and run `composer generate`.
  */
 
@@ -133,7 +133,7 @@ trait Endpoints
     /**
      * Pictures in a PDF, with previews, as JPEG files
      *
-     * Lists the pictures embedded in a PDF (photos, logos, scans), each once, by a stable id, without decoding them. "minSide" leaves out logos and icons; "preview" adds a small JPEG of each. Pass chosen "ids" to get them in full: a stored JPEG comes out byte for byte, anything else is decoded and, with "format": "jpeg", converted to JPEG. Previews and conversion need the IMAGES binding. Pictures with more than 8 million pixels that need decoding are refused per id.
+     * Lists the pictures embedded in a PDF (photos, logos, scans), each once, by a stable id, without decoding them. "minSide" leaves out logos and icons; "preview" adds a small JPEG of each. Pass chosen "ids" to get them in full: a stored JPEG comes out byte for byte, anything else is decoded and, with "format": "jpeg", converted to JPEG. Previews and conversion need the IMAGES binding. Pictures with more than 2 million pixels that need decoding are refused per id.
      *
      * @param  string|PdfSource  $source  A PDF: a PdfSourceObject or a shortcut string.
      * @param  string|list<int>|null  $pages  Pages to look at. Default: every page, up to maxPages.
@@ -145,7 +145,7 @@ trait Endpoints
      * @param  list<int>|null  $ids  Picture ids (from an earlier reply) to return in full, as files.
      * @param  ImagesFormat|null  $format  "jpeg": every file a JPEG; a picture not stored as a plain JPEG is converted, which needs the IMAGES binding. "original": a stored JPEG as it is, anything else as a PNG. Default: "jpeg".
      * @param  int|null  $quality  JPEG quality for converted pictures. Default: 90.
-     * @param  bool|null  $store  Save the files to R2 and return signed links; false returns them as base64, up to 24 MB in one reply (a file past that gets an error asking for it alone or stored). Default: true.
+     * @param  bool|null  $store  Save the files to R2 and return signed links; false returns them as base64, up to 12 MB in one reply (a file past that gets an error asking for it alone or stored). Default: true.
      * @param  string|null  $prefix  R2 key prefix for stored files. Default: "extracted/<uuid>/", which the recommended expiry rule deletes after 7 days.
      * @param  int|null  $linkTtl  Lifetime of the signed download link, in seconds (max 604800 = 7 days). Default: the SIGNED_URL_TTL setting (3600).
      *

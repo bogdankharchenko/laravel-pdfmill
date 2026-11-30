@@ -55,6 +55,7 @@ class ResponseTest extends TestCase
         yield 'images' => ['images-list', '/pdf/images', fn () => PdfMill::images('in.pdf', minSide: 100, preview: 64)];
         yield 'images, stored' => ['images-stored', '/pdf/images', fn () => PdfMill::images('in.pdf', ids: [4, 99])];
         yield 'images, inline' => ['images-inline', '/pdf/images', fn () => PdfMill::images('in.pdf', ids: [4], store: false)];
+        yield 'images, unavailable' => ['images-unavailable', '/pdf/images', fn () => PdfMill::images('in.pdf')];
         yield 'scripts' => ['scripts', '/pdf/scripts', fn () => PdfMill::scripts('in.pdf')];
         yield 'measure' => ['measure', '/text/measure', fn () => PdfMill::measureText('Quarterly report for Acme Inc.', maxWidth: 140, fitHeight: 20)];
         yield 'split' => ['split', '/pdf/split', fn () => PdfMill::split('in.pdf')];
@@ -187,6 +188,17 @@ class ResponseTest extends TestCase
         $this->assertSame([1, 0], [$listed->skipped->small, $listed->skipped->overLimit]);
         $this->assertNull($listed->files);
         $this->assertSame(['source' => 'in.pdf', 'minSide' => 100, 'preview' => 64], $this->sentRequest()->data());
+    }
+
+    public function test_images_says_why_a_picture_is_unavailable(): void
+    {
+        $this->respondWith('images-unavailable');
+
+        $image = PdfMill::images('in.pdf')->images[0] ?? null;
+
+        $this->assertInstanceOf(PdfImageInfo::class, $image);
+        $this->assertFalse($image->available);
+        $this->assertSame("JPEG 2000 (JPXDecode), which this API can't decode", $image->reason);
     }
 
     public function test_images_by_id_stored_or_missing(): void
