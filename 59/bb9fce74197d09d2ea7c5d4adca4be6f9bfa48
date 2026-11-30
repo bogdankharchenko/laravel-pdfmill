@@ -1,0 +1,271 @@
+README.md
+  s_a47115f4166bc2::t_f1b5a29b43e8dc 169
+generated/AddsOperations.php
+  s_a47115f4166bc2::t_ff2f8fcf389f32 4
+generated/Data/AttachmentInfo.php
+  s_a47115f4166bc2::t_a3c687b82093c3 4
+generated/Data/Box.php
+  s_a47115f4166bc2::t_bb524a470591c8 4
+generated/Data/ClipBox.php
+  s_a47115f4166bc2::t_6625c7628ff187 4
+generated/Data/DocumentMetadata.php
+  s_a47115f4166bc2::t_893d6346c84567 4
+generated/Data/DocumentScript.php
+  s_a47115f4166bc2::t_494f281d297e7f 4
+generated/Data/ErrorResponse.php
+  s_a47115f4166bc2::t_6b3abd07a03a1b 4
+generated/Data/ExtractResponse.php
+  s_a47115f4166bc2::t_3cb6526c5cb839 4
+generated/Data/ExtractedAttachment.php
+  s_a47115f4166bc2::t_c4f72322bc6c5f 4
+generated/Data/ExtractedGraphic.php
+  s_a47115f4166bc2::t_4eb250288bc022 4
+generated/Data/ExtractedImage.php
+  s_a47115f4166bc2::t_ac3f75f4bc5321 4
+generated/Data/ExtractedPage.php
+  s_a47115f4166bc2::t_dff0dc09773a5c 4
+generated/Data/FieldError.php
+  s_a47115f4166bc2::t_62e811cf438029 4
+generated/Data/FieldScript.php
+  s_a47115f4166bc2::t_ae65e238d62a00 4
+generated/Data/FieldSettings.php
+  s_a47115f4166bc2::t_55ec5cfb96dad0 4
+generated/Data/FormField.php
+  s_a47115f4166bc2::t_86fd9abb3381f7 4
+generated/Data/FormInfo.php
+  s_a47115f4166bc2::t_d7f998a371ba02 4
+generated/Data/ImageFile.php
+  s_a47115f4166bc2::t_b6c07cad2b1078 4
+generated/Data/ImagePreview.php
+  s_a47115f4166bc2::t_8e9f88af24a2dc 4
+generated/Data/ImagesResponse.php
+  s_a47115f4166bc2::t_2e86f221852092 4
+generated/Data/ImagesSkipped.php
+  s_a47115f4166bc2::t_8ecc8808ccb8b8 4
+generated/Data/InfoResponse.php
+  s_a47115f4166bc2::t_265983aa7dea2b 4
+generated/Data/InlinePdf.php
+  s_a47115f4166bc2::t_e009b75a28e38b 4
+generated/Data/Layer.php
+  s_a47115f4166bc2::t_5b835222c715f8 4
+generated/Data/LockedInfoResponse.php
+  s_a47115f4166bc2::t_6f4afa9bac2642 4
+generated/Data/MeasureResponse.php
+  s_a47115f4166bc2::t_797b2947e70e3e 4
+generated/Data/MeasuredLine.php
+  s_a47115f4166bc2::t_79c3a7e0136de9 4
+generated/Data/Output.php
+  s_a47115f4166bc2::t_b1810c93fb2487 4
+generated/Data/PageBoxes.php
+  s_a47115f4166bc2::t_5acffe1acdb62f 4
+generated/Data/PageInfo.php
+  s_a47115f4166bc2::t_2f3da86c52ad70 4
+generated/Data/PageRange.php
+  s_a47115f4166bc2::t_9163e55b6b43be 4
+generated/Data/PageScript.php
+  s_a47115f4166bc2::t_729a4b22b0c735 4
+generated/Data/PageText.php
+  s_a47115f4166bc2::t_7e42a2b3f30d2a 4
+generated/Data/PdfImageInfo.php
+  s_a47115f4166bc2::t_ca423bac2136e3 4,26,40
+generated/Data/PdfResult.php
+  s_a47115f4166bc2::t_74f707b538bbe8 4
+generated/Data/Permissions.php
+  s_a47115f4166bc2::t_27642f91e7f7eb 4
+generated/Data/Point.php
+  s_a47115f4166bc2::t_c5e5b00778e38a 4
+generated/Data/PutTarget.php
+  s_a47115f4166bc2::t_b7be3c957e5b01 4
+generated/Data/RadioChoice.php
+  s_a47115f4166bc2::t_7c356c87178df5 4
+generated/Data/Rect.php
+  s_a47115f4166bc2::t_075c63ce42ce54 4
+generated/Data/ScriptsResponse.php
+  s_a47115f4166bc2::t_d488770b2cac53 4
+generated/Data/SignatureField.php
+  s_a47115f4166bc2::t_73c7cf69202ded 4
+generated/Data/SplitPart.php
+  s_a47115f4166bc2::t_169dcc66453f0c 4
+generated/Data/SplitResponse.php
+  s_a47115f4166bc2::t_26f203361c7dca 4
+generated/Data/StoredPdf.php
+  s_a47115f4166bc2::t_c6cce6b3fd4c63 4
+generated/Data/TextItem.php
+  s_a47115f4166bc2::t_87d9b07a62ef39 4
+generated/Data/TextResponse.php
+  s_a47115f4166bc2::t_eea12f1a230df8 4
+generated/Data/UploadedPdf.php
+  s_a47115f4166bc2::t_85696ff24177c6 4
+generated/Data/ViewerPreferences.php
+  s_a47115f4166bc2::t_ebce410dd85c13 4
+generated/Data/XfaScript.php
+  s_a47115f4166bc2::t_6001b8b5debf97 4
+generated/Endpoints.php
+  s_a47115f4166bc2::t_0c6bf1aece4c3f 4,136,148
+generated/Enums/AddFormFieldType.php
+  s_a47115f4166bc2::t_0d5d19bfa55b15 4
+generated/Enums/Alignment.php
+  s_a47115f4166bc2::t_2566693f3aedcd 4
+generated/Enums/AttachFileRelationship.php
+  s_a47115f4166bc2::t_71642d02eb024f 4
+generated/Enums/BlendMode.php
+  s_a47115f4166bc2::t_16242310619cc1 4
+generated/Enums/BuiltInFont.php
+  s_a47115f4166bc2::t_9743832f047a45 4
+generated/Enums/ConvertToPDFAConformance.php
+  s_a47115f4166bc2::t_537ddcb383111c 4
+generated/Enums/DrawSvgPathFillRule.php
+  s_a47115f4166bc2::t_a6b718c73dc7fd 4
+generated/Enums/DrawTextRenderMode.php
+  s_a47115f4166bc2::t_3799bd0986477e 4
+generated/Enums/EmbedFacturXConformanceLevel.php
+  s_a47115f4166bc2::t_dfa3a24ab03754 4
+generated/Enums/EncryptAlgorithm.php
+  s_a47115f4166bc2::t_c0900f1273ad8b 4
+generated/Enums/ExtractInclude.php
+  s_a47115f4166bc2::t_fe524701333422 4
+generated/Enums/ExtractedImageMimeType.php
+  s_a47115f4166bc2::t_7c4b60182cbc24 4
+generated/Enums/FormFieldType.php
+  s_a47115f4166bc2::t_f0a44d3712e2ee 4
+generated/Enums/ImagesFormat.php
+  s_a47115f4166bc2::t_5a341a6df27aea 4
+generated/Enums/LineCap.php
+  s_a47115f4166bc2::t_ee93358031d392 4
+generated/Enums/Origin.php
+  s_a47115f4166bc2::t_425faed666f9a5 4
+generated/Enums/PageNumbersPosition.php
+  s_a47115f4166bc2::t_1cfa9e7f98c7f6 4
+generated/Enums/PaperSize.php
+  s_a47115f4166bc2::t_a1753a062f45e1 4
+generated/Enums/PermissionsPrinting.php
+  s_a47115f4166bc2::t_e3aa97817d214c 4
+generated/Enums/Position.php
+  s_a47115f4166bc2::t_b3c6c1831262cc 4
+generated/Enums/ScalePagesTarget.php
+  s_a47115f4166bc2::t_941da8a8754599 4
+generated/Enums/SetFieldScriptEvent.php
+  s_a47115f4166bc2::t_9a6e697da3600c 4
+generated/Enums/SetViewerPreferencesDuplex.php
+  s_a47115f4166bc2::t_a17e1601222bcf 4
+generated/Enums/SetViewerPreferencesNonFullScreenPageMode.php
+  s_a47115f4166bc2::t_ede3e29c4e3605 4
+generated/Enums/SetViewerPreferencesPageLayout.php
+  s_a47115f4166bc2::t_c2aefa089caeab 4
+generated/Enums/SetViewerPreferencesPageMode.php
+  s_a47115f4166bc2::t_204b8cc67b0b36 4
+generated/Enums/SetViewerPreferencesPrintScaling.php
+  s_a47115f4166bc2::t_030c9a5d8d13ea 4
+generated/Enums/SetViewerPreferencesReadingDirection.php
+  s_a47115f4166bc2::t_6ad359f0437ff9 4
+generated/Enums/SignatureFieldSource.php
+  s_a47115f4166bc2::t_1a5149680b7dfa 4
+generated/Facades/PdfMill.php
+  s_a47115f4166bc2::t_82186caef23fac 4
+generated/FontSource.php
+  s_a47115f4166bc2::t_4296e71ef4a907 4
+generated/MergeSource.php
+  s_a47115f4166bc2::t_f203ae6b362129 4
+generated/Operations/AddFormField.php
+  s_a47115f4166bc2::t_13025e8e515bd7 4
+generated/Operations/AddJavaScript.php
+  s_a47115f4166bc2::t_12675705f58735 4
+generated/Operations/AddPage.php
+  s_a47115f4166bc2::t_cdd176014040d5 4
+generated/Operations/AttachFile.php
+  s_a47115f4166bc2::t_88b53da0021a6f 4
+generated/Operations/ConvertToPDFA.php
+  s_a47115f4166bc2::t_12c2c75f487718 4
+generated/Operations/CropPages.php
+  s_a47115f4166bc2::t_f05983e1846877 4
+generated/Operations/DeleteXFA.php
+  s_a47115f4166bc2::t_7b0b414455e627 4
+generated/Operations/DetachFile.php
+  s_a47115f4166bc2::t_d90c5d40dd4a6c 4
+generated/Operations/DrawEllipse.php
+  s_a47115f4166bc2::t_e8968968b7968c 4
+generated/Operations/DrawImage.php
+  s_a47115f4166bc2::t_007b5da26035e7 4
+generated/Operations/DrawLine.php
+  s_a47115f4166bc2::t_ca6c0d97909cdc 4
+generated/Operations/DrawPdfPage.php
+  s_a47115f4166bc2::t_ba8ae9d4b74e5e 4
+generated/Operations/DrawRectangle.php
+  s_a47115f4166bc2::t_7237f82ecf883b 4
+generated/Operations/DrawSvg.php
+  s_a47115f4166bc2::t_89373ebe52fb02 4
+generated/Operations/DrawSvgPath.php
+  s_a47115f4166bc2::t_c9399e8956b388 4
+generated/Operations/DrawText.php
+  s_a47115f4166bc2::t_73c71c6c7680fe 4
+generated/Operations/DuplicatePage.php
+  s_a47115f4166bc2::t_610a419ddb88d5 4
+generated/Operations/EmbedFacturX.php
+  s_a47115f4166bc2::t_c96debb184a71a 4
+generated/Operations/Encrypt.php
+  s_a47115f4166bc2::t_0b2995ced27b04 4
+generated/Operations/FillForm.php
+  s_a47115f4166bc2::t_04796a9d841ea2 4
+generated/Operations/FlattenForm.php
+  s_a47115f4166bc2::t_455bc18b2350f3 4
+generated/Operations/InsertPdf.php
+  s_a47115f4166bc2::t_0e9fdb42cee865 4
+generated/Operations/PageNumbers.php
+  s_a47115f4166bc2::t_e15a0ea362cae2 4
+generated/Operations/RemoveFormFields.php
+  s_a47115f4166bc2::t_a5c84451641827 4
+generated/Operations/RemovePages.php
+  s_a47115f4166bc2::t_f07082d6b98c2f 4
+generated/Operations/ResizePages.php
+  s_a47115f4166bc2::t_cd54459869f66d 4
+generated/Operations/RotatePages.php
+  s_a47115f4166bc2::t_af2ff050f03bf1 4
+generated/Operations/ScalePages.php
+  s_a47115f4166bc2::t_2513c0d83513c0 4
+generated/Operations/SelectPages.php
+  s_a47115f4166bc2::t_d814eff1dc9fa6 4
+generated/Operations/SetFieldProperties.php
+  s_a47115f4166bc2::t_b4c9c6934a416a 4
+generated/Operations/SetFieldScript.php
+  s_a47115f4166bc2::t_7af51d5eec1e46 4
+generated/Operations/SetLayerVisibility.php
+  s_a47115f4166bc2::t_2b30051222055f 4
+generated/Operations/SetMetadata.php
+  s_a47115f4166bc2::t_94bc8971515cf0 4
+generated/Operations/SetPageBoxes.php
+  s_a47115f4166bc2::t_6eeb0cc1d9c7f0 4
+generated/Operations/SetViewerPreferences.php
+  s_a47115f4166bc2::t_a85970b69dc712 4
+generated/Operations/SetXFAJavaScript.php
+  s_a47115f4166bc2::t_b4ee860ec447a8 4
+generated/Operations/TranslateContent.php
+  s_a47115f4166bc2::t_10dafbde1643a9 4
+generated/Operations/Watermark.php
+  s_a47115f4166bc2::t_fb7a5f10d184de 4
+generated/PdfSource.php
+  s_a47115f4166bc2::t_7262b52aebee57 4
+generated/Source.php
+  s_a47115f4166bc2::t_aded7f60189be2 4
+openapi.json
+  s_a47115f4166bc2::t_bee2af46054b28 5,806,5259,6580-6583
+tests/ResponseTest.php
+  s_a47115f4166bc2::t_5f9fbd2d64bf86 58,193-203
+tests/fixtures/images-unavailable.json
+  s_a47115f4166bc2::t_aecae3008a4870 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "59bb9fce74197d09d2ea7c5d4adca4be6f9bfa48",
+  "prompts": {},
+  "sessions": {
+    "s_a47115f4166bc2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0a96b26f-fe3d-4739-8de5-715672d8949f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Bogdan Kharchenko <scriptor@gmail.com>"
+    }
+  }
+}
